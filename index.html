@@ -1,0 +1,769 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Chandys Caterers &amp; Events – Celebrations, served beautifully</title>
+<meta name="description" content="Chandys Caterers & Events – wedding catering, corporate events, private parties, live counters and event styling.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Marcellus&display=swap" rel="stylesheet">
+<style>
+/* =========================================================
+   1. DESIGN TOKENS  – change colours / fonts here
+   ========================================================= */
+:root{
+  --blush:#F9EFED;      /* main background */
+  --cream:#FFF8F6;      /* alternate sections */
+  --accent:#C89B73;     /* copper / tan */
+  --accent-2:#D6A680;
+  --ink:#221F1E;        /* headings */
+  --ink-2:#392B25;
+  --text:#6D625F;       /* body text */
+  --navy:#0E202D;       /* footer */
+  --bar:#191E24;        /* top bar */
+  --white:#fff;
+  --serif:'Marcellus',serif;
+  --sans:'DM Sans',sans-serif;
+  --radius-pill:999px;
+  --container:1180px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--sans);font-size:17px;line-height:1.7;color:var(--text);background:var(--blush)}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+h1,h2,h3,h4{font-family:var(--serif);font-weight:400;color:var(--ink);line-height:1.15}
+h2{font-size:clamp(2rem,4vw,3rem);letter-spacing:-.5px}
+h3{font-size:1.6rem}
+.container{width:min(var(--container),92%);margin:auto}
+section{padding:120px 0}
+.eyebrow{display:block;font-family:var(--serif);font-size:.8rem;letter-spacing:3px;text-transform:uppercase;color:var(--ink-2);margin-bottom:14px}
+.center{text-align:center}
+.section-head{max-width:640px;margin:0 auto 60px;text-align:center}
+.section-head p{margin-top:14px}
+
+/* Buttons */
+.btn{display:inline-flex;align-items:center;gap:10px;padding:14px 32px;border-radius:var(--radius-pill);font-family:var(--serif);font-size:1rem;transition:.3s;cursor:pointer;border:1px solid transparent}
+.btn-accent{background:var(--accent);color:#fff}
+.btn-accent:hover{background:var(--ink)}
+.btn-outline{border-color:var(--ink);color:var(--ink)}
+.btn-outline:hover{background:var(--ink);color:#fff}
+.btn-white{background:#fff;color:var(--ink)}
+.btn-white:hover{background:var(--accent);color:#fff}
+.btn-ghost{border-color:rgba(255,255,255,.7);color:#fff}
+.btn-ghost:hover{background:#fff;color:var(--ink)}
+
+/* =========================================================
+   2. TOP BAR + HEADER
+   ========================================================= */
+.topbar{background:var(--bar);color:#d2d3d5;font-size:.8rem;padding:9px 0;position:relative;z-index:60}
+.topbar .container{display:flex;justify-content:space-between;align-items:center;gap:20px}
+.topbar .info{display:flex;gap:28px;flex-wrap:wrap}
+.topbar .info span{display:flex;align-items:center;gap:7px}
+.social{display:flex;gap:16px}
+.social a{opacity:.85;transition:.2s}.social a:hover{opacity:1;color:var(--accent-2)}
+svg.i{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+svg.f{fill:currentColor;stroke:none}
+
+header{position:fixed;top:37px;left:0;right:0;z-index:50;transition:.35s}
+header .container{display:flex;align-items:center;justify-content:space-between;height:96px;transition:.35s}
+.logo{display:flex;flex-direction:column;align-items:center;color:#fff;line-height:1}
+.logo .mark{width:42px;height:42px;border:1.5px solid currentColor;border-radius:50%;display:grid;place-items:center;font-family:var(--serif);font-size:1.5rem}
+.logo .name{font-family:var(--serif);font-size:1.15rem;letter-spacing:2px;margin-top:6px}
+.logo .tag{font-size:.55rem;letter-spacing:3px;text-transform:uppercase;opacity:.8;margin-top:3px}
+nav ul{display:flex;gap:32px;list-style:none}
+nav a{font-family:var(--serif);color:#fff;font-size:1rem;position:relative;padding:4px 0}
+nav a::after{content:"";position:absolute;left:0;bottom:0;width:0;height:1px;background:currentColor;transition:.3s}
+nav a:hover::after,nav a.active::after{width:100%}
+.menu-toggle{display:none;background:none;border:0;color:#fff;cursor:pointer}
+/* scrolled state */
+header.scrolled{top:0;background:#fff;box-shadow:0 6px 30px rgba(34,31,30,.08)}
+header.scrolled .container{height:76px}
+header.scrolled .logo,header.scrolled nav a,header.scrolled .menu-toggle{color:var(--ink)}
+header.scrolled .logo{color:var(--accent)}
+header.scrolled .btn-white{background:var(--ink);color:#fff}
+
+/* =========================================================
+   3. HERO SLIDER
+   ========================================================= */
+.hero{position:relative;height:100vh;min-height:640px;overflow:hidden;color:#fff;padding:0}
+.slide{position:absolute;inset:0;background-size:cover;background-position:center;opacity:0;transform:scale(1.08);transition:opacity 1.4s ease,transform 7s ease}
+.slide.active{opacity:1;transform:scale(1)}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(14,32,45,.55) 0%,rgba(14,32,45,.25) 45%,rgba(14,32,45,.65) 100%)}
+.hero-content{position:relative;z-index:2;height:100%;display:flex;flex-direction:column;justify-content:center;max-width:760px}
+.hero .eyebrow{color:#fff;opacity:.9}
+.hero h1{color:#fff;font-size:clamp(2.6rem,6vw,4.6rem);letter-spacing:-1.5px;margin-bottom:22px}
+.hero p{font-size:1.15rem;max-width:560px;color:rgba(255,255,255,.88);margin-bottom:36px}
+.hero .actions{display:flex;gap:16px;flex-wrap:wrap}
+.hero-dots{position:absolute;z-index:3;bottom:44px;right:4%;display:flex;gap:10px}
+.hero-dots button{width:10px;height:10px;border-radius:50%;border:1px solid #fff;background:transparent;cursor:pointer;transition:.3s}
+.hero-dots button.active{background:#fff;width:28px;border-radius:6px}
+.scroll-down{position:absolute;z-index:3;left:4%;bottom:40px;color:#fff;animation:bob 2s infinite}
+@keyframes bob{50%{transform:translateY(10px)}}
+
+/* =========================================================
+   4. WELCOME / ABOUT
+   ========================================================= */
+.about .container{display:grid;grid-template-columns:1.05fr 1fr;gap:80px;align-items:center}
+.about-imgs{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.about-imgs img{width:100%;height:520px;object-fit:cover}
+.about-imgs img:last-child{margin-top:60px;height:460px}
+.about h2{margin-bottom:22px}
+.about p{margin-bottom:16px}
+.checks{list-style:none;margin:26px 0 34px}
+.checks li{display:flex;gap:12px;margin-bottom:12px;color:var(--text)}
+.checks li b{color:var(--ink)}
+.checks svg{flex:none;margin-top:6px;color:var(--accent);width:16px;height:16px}
+
+/* =========================================================
+   5. WHY CHOOSE US
+   ========================================================= */
+.why{background:var(--cream)}
+.why-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:40px}
+.why-card{text-align:center;padding:10px}
+.blob{width:96px;height:92px;margin:0 auto 22px;display:grid;place-items:center;background:var(--blush);border-radius:58% 42% 55% 45%/48% 55% 45% 52%;color:var(--accent);transition:.4s}
+.why-card:hover .blob{border-radius:45% 55% 42% 58%/55% 45% 55% 45%;background:var(--accent);color:#fff}
+.blob svg{width:40px;height:40px;stroke-width:1.2}
+.why-card h3{font-size:1.35rem;margin-bottom:10px}
+.why-card p{font-size:.95rem}
+
+/* =========================================================
+   6. SERVICES
+   ========================================================= */
+.services-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:56px 30px}
+.service{text-align:center}
+.service .ph{width:170px;height:170px;margin:0 auto 22px;border-radius:50%;overflow:hidden}
+.service .ph img{width:100%;height:100%;object-fit:cover;transition:transform .6s}
+.service:hover .ph img{transform:scale(1.12)}
+.service small{display:block;font-size:.85rem;margin-bottom:4px}
+.service h3{margin-bottom:10px}
+.service p{font-size:.93rem;margin-bottom:18px}
+.arrow{width:42px;height:42px;border-radius:50%;background:#e6dcd9;display:inline-grid;place-items:center;color:var(--ink);transition:.3s}
+.service:hover .arrow{background:var(--accent);color:#fff}
+
+/* =========================================================
+   7. PACKAGES
+   ========================================================= */
+.packages{background:var(--cream)}
+.pkg-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:30px;align-items:stretch}
+.pkg{background:#fff;padding:48px 38px;text-align:center;border:1px solid #efe4e1;transition:.35s;display:flex;flex-direction:column}
+.pkg:hover{transform:translateY(-8px);box-shadow:0 24px 50px rgba(34,31,30,.08)}
+.pkg.featured{background:var(--navy);color:#cfd6db;border-color:var(--navy)}
+.pkg.featured h3,.pkg.featured .price{color:#fff}
+.pkg .label{font-size:.75rem;letter-spacing:3px;text-transform:uppercase;color:var(--accent)}
+.pkg h3{margin:10px 0 6px}
+.pkg .price{font-family:var(--serif);font-size:1.1rem;color:var(--ink);margin-bottom:26px}
+.pkg ul{list-style:none;text-align:left;margin-bottom:34px;flex:1}
+.pkg li{padding:10px 0;border-bottom:1px dashed rgba(200,155,115,.35);font-size:.95rem}
+.pkg li::before{content:"✦";color:var(--accent);margin-right:10px;font-size:.75rem}
+
+/* =========================================================
+   8. GALLERY
+   ========================================================= */
+.filters{display:flex;justify-content:center;gap:10px;margin-bottom:44px;flex-wrap:wrap}
+.filters button{font-family:var(--serif);font-size:.95rem;padding:9px 24px;border-radius:var(--radius-pill);border:1px solid #d9c9c4;background:transparent;color:var(--ink);cursor:pointer;transition:.3s}
+.filters button.active,.filters button:hover{background:var(--ink);color:#fff;border-color:var(--ink)}
+.gallery{columns:4 260px;column-gap:14px}
+.g-item{break-inside:avoid;margin-bottom:14px;overflow:hidden;cursor:zoom-in;position:relative}
+.g-item img{width:100%;transition:transform .6s}
+.g-item:hover img{transform:scale(1.06)}
+.g-item.hide{display:none}
+.lightbox{position:fixed;inset:0;background:rgba(14,32,45,.94);z-index:200;display:none;place-items:center;padding:30px}
+.lightbox.open{display:grid}
+.lightbox img{max-height:86vh;max-width:90vw;box-shadow:0 20px 60px rgba(0,0,0,.4)}
+.lb-btn{position:absolute;background:none;border:0;color:#fff;font-size:2.4rem;cursor:pointer;padding:10px 18px;opacity:.8}
+.lb-btn:hover{opacity:1}
+.lb-close{top:16px;right:20px}.lb-prev{left:16px;top:50%}.lb-next{right:16px;top:50%}
+
+/* =========================================================
+   9. COUNTERS
+   ========================================================= */
+.stats{background:var(--cream);padding:90px 0}
+.stats .container{display:grid;grid-template-columns:repeat(4,1fr);text-align:center}
+.stat span{display:block;font-family:var(--serif);color:var(--ink);font-size:1.1rem}
+.stat strong{font-family:var(--serif);font-weight:400;color:var(--ink);font-size:clamp(2.6rem,5vw,4rem);line-height:1.1}
+
+/* =========================================================
+   10. TESTIMONIALS
+   ========================================================= */
+.testimonials{background:url('https://images.unsplash.com/photo-1519225421980-715cb0215aed?w=1800&q=70&auto=format&fit=crop') center/cover fixed;position:relative;color:#fff}
+.testimonials::before{content:"";position:absolute;inset:0;background:rgba(14,32,45,.82)}
+.testimonials .container{position:relative;max-width:820px;text-align:center}
+.testimonials .eyebrow,.testimonials h2{color:#fff}
+.t-track{position:relative;min-height:230px;margin-top:40px}
+.t-item{position:absolute;inset:0;opacity:0;transition:opacity .8s;pointer-events:none}
+.t-item.active{opacity:1;pointer-events:auto}
+.t-item blockquote{font-family:var(--serif);font-size:clamp(1.2rem,2.4vw,1.6rem);line-height:1.55;color:#fff;margin-bottom:24px}
+.t-item cite{font-style:normal;color:var(--accent-2);letter-spacing:1px}
+.t-item cite small{display:block;color:#b9c3ca;font-size:.8rem;margin-top:2px}
+.t-dots{display:flex;gap:10px;justify-content:center;margin-top:20px}
+.t-dots button{width:9px;height:9px;border-radius:50%;border:0;background:rgba(255,255,255,.35);cursor:pointer}
+.t-dots button.active{background:var(--accent-2)}
+
+/* =========================================================
+   11. CONTACT
+   ========================================================= */
+.contact .container{display:grid;grid-template-columns:1fr 1fr;gap:70px;align-items:center}
+.contact-img{height:620px;object-fit:cover;width:100%}
+.contact h2{font-size:clamp(2.2rem,4.5vw,3.4rem);margin-bottom:34px}
+form .row{display:grid;grid-template-columns:1fr 1fr;gap:26px}
+.field{margin-bottom:26px}
+.field input,.field select,.field textarea{width:100%;border:0;border-bottom:1px solid #cdbdb8;background:transparent;padding:10px 0;font:inherit;font-size:.97rem;color:var(--ink);outline:none;transition:.3s;border-radius:0}
+.field textarea{resize:vertical;min-height:90px}
+.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--accent)}
+.form-note{font-size:.85rem;margin-top:14px;min-height:1.4em}
+.contact-meta{display:flex;gap:30px;flex-wrap:wrap;margin-top:28px;font-size:.95rem}
+.contact-meta a{display:flex;gap:8px;align-items:center;color:var(--ink)}
+
+/* =========================================================
+   12. FOOTER
+   ========================================================= */
+footer{background:var(--navy);color:#b8c2c9;padding:90px 0 0;font-size:.95rem}
+.f-grid{display:grid;grid-template-columns:1.4fr 1fr .8fr 1fr;gap:50px}
+footer .logo{color:var(--accent-2);align-items:flex-start;margin-bottom:22px}
+footer h4{color:#fff;font-size:1.2rem;margin-bottom:22px}
+footer ul{list-style:none}
+footer li{margin-bottom:12px}
+footer a:hover{color:var(--accent-2)}
+.f-social{display:flex;gap:8px;margin-top:20px}
+.f-social a{width:38px;height:38px;border:1px solid rgba(255,255,255,.2);display:grid;place-items:center;transition:.3s}
+.f-social a:hover{background:var(--accent);border-color:var(--accent);color:#fff}
+.copy{border-top:1px solid rgba(255,255,255,.1);margin-top:60px;padding:26px 0;text-align:center;font-size:.85rem}
+
+/* floating buttons */
+.wa{position:fixed;right:22px;bottom:22px;width:56px;height:56px;border-radius:50%;background:#25D366;color:#fff;display:grid;place-items:center;z-index:90;box-shadow:0 8px 24px rgba(37,211,102,.4);animation:pulse 2.4s infinite}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(37,211,102,.5)}50%{box-shadow:0 0 0 14px rgba(37,211,102,0)}}
+.wa svg{width:28px;height:28px}
+.to-top{position:fixed;right:30px;bottom:92px;width:42px;height:42px;border-radius:50%;background:var(--ink);color:#fff;border:0;display:grid;place-items:center;cursor:pointer;z-index:90;opacity:0;visibility:hidden;transition:.3s}
+.to-top.show{opacity:1;visibility:visible}
+
+/* reveal-on-scroll */
+.reveal{opacity:0;transform:translateY(40px);transition:opacity .9s ease,transform .9s ease}
+.reveal.in{opacity:1;transform:none}
+
+/* =========================================================
+   13. RESPONSIVE
+   ========================================================= */
+@media (max-width:1024px){
+  .why-grid,.services-grid{grid-template-columns:repeat(2,1fr)}
+  .pkg-grid{grid-template-columns:1fr;max-width:480px;margin:auto}
+  .f-grid{grid-template-columns:1fr 1fr}
+}
+@media (max-width:860px){
+  section{padding:80px 0}
+  .topbar .info span:nth-child(n+2){display:none}
+  header .btn{display:none}
+  .menu-toggle{display:block}
+  nav{position:fixed;inset:0;background:var(--navy);display:grid;place-items:center;transform:translateX(100%);transition:.4s}
+  nav.open{transform:none}
+  nav ul{flex-direction:column;text-align:center;gap:26px}
+  nav a,header.scrolled nav a{color:#fff;font-size:1.6rem}
+  .menu-toggle{position:relative;z-index:5}
+  nav.open ~ .menu-toggle{color:#fff}
+  .about .container,.contact .container{grid-template-columns:1fr;gap:50px}
+  .about-imgs img{height:360px}.about-imgs img:last-child{height:320px}
+  .contact-img{height:380px}
+  .stats .container{grid-template-columns:1fr 1fr;gap:40px}
+  .hero-content{text-align:left}
+}
+@media (max-width:560px){
+  .why-grid,.services-grid,.f-grid{grid-template-columns:1fr}
+  form .row{grid-template-columns:1fr;gap:0}
+  .hero h1{font-size:2.4rem}
+}
+</style>
+</head>
+<body>
+
+<!-- ================= TOP BAR ================= -->
+<div class="topbar">
+  <div class="container">
+    <div class="info">
+      <span><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Mon – Sat 9:00 – 19:00</span>
+      <span><svg class="i" viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><a href="tel:+910000000000">+91 00000 00000</a></span>
+      <span><svg class="i" viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>Your City, India</span>
+    </div>
+    <div class="social">
+      <a href="#" aria-label="Instagram"><svg class="i" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".6" class="f"/></svg></a>
+      <a href="#" aria-label="Facebook"><svg class="i f" viewBox="0 0 24 24"><path d="M14 8h3V4h-3c-2.8 0-4 1.8-4 4.3V10H7v4h3v7h4v-7h3l1-4h-4V8.6c0-.4.3-.6.6-.6z"/></svg></a>
+      <a href="#" aria-label="YouTube"><svg class="i f" viewBox="0 0 24 24"><path d="M22 8.2a3 3 0 0 0-2-2C18.2 5.7 12 5.7 12 5.7s-6.2 0-8 .5a3 3 0 0 0-2 2A31 31 0 0 0 1.6 12a31 31 0 0 0 .4 3.8 3 3 0 0 0 2 2c1.8.5 8 .5 8 .5s6.2 0 8-.5a3 3 0 0 0 2-2 31 31 0 0 0 .4-3.8 31 31 0 0 0-.4-3.8zM10 15V9l5.2 3z"/></svg></a>
+    </div>
+  </div>
+</div>
+
+<!-- ================= HEADER ================= -->
+<header id="header">
+  <div class="container">
+    <a href="#home" class="logo" aria-label="Chandys home">
+      <span class="mark">C</span>
+      <span class="name">CHANDYS</span>
+      <span class="tag">Caterers &amp; Events</span>
+    </a>
+    <nav id="nav">
+      <ul>
+        <li><a href="#home" class="active">Home</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#services">Services</a></li>
+        <li><a href="#packages">Packages</a></li>
+        <li><a href="#gallery">Gallery</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+    <button class="menu-toggle" id="menuToggle" aria-label="Open menu">
+      <svg class="i" viewBox="0 0 24 24" style="width:28px;height:28px"><path d="M3 7h18M3 12h18M3 17h18"/></svg>
+    </button>
+    <a href="#contact" class="btn btn-white">Get a Quote</a>
+  </div>
+</header>
+
+<!-- ================= HERO ================= -->
+<section class="hero" id="home">
+  <!-- Replace these image URLs with your own event photos -->
+  <div class="slide active" style="background-image:url('https://images.unsplash.com/photo-1519225421980-715cb0215aed?w=2000&q=75&auto=format&fit=crop')"></div>
+  <div class="slide" style="background-image:url('https://images.unsplash.com/photo-1511795409834-ef04bbd61622?w=2000&q=75&auto=format&fit=crop')"></div>
+  <div class="slide" style="background-image:url('https://images.unsplash.com/photo-1555244162-803834f70033?w=2000&q=75&auto=format&fit=crop')"></div>
+  <div class="container hero-content">
+    <span class="eyebrow">Wedding &amp; Event Catering</span>
+    <h1>Celebrations, served beautifully.</h1>
+    <p>From intimate gatherings to grand wedding feasts — thoughtfully crafted menus, warm hospitality and elegant styling, all from one team.</p>
+    <div class="actions">
+      <a href="#contact" class="btn btn-accent">Plan Your Event</a>
+      <a href="#packages" class="btn btn-ghost">View Packages</a>
+    </div>
+  </div>
+  <div class="hero-dots" id="heroDots"></div>
+  <a href="#about" class="scroll-down" aria-label="Scroll down"><svg class="i" viewBox="0 0 24 24" style="width:30px;height:46px;stroke-width:1"><path d="M12 2v20M6 16l6 6 6-6"/></svg></a>
+</section>
+
+<!-- ================= ABOUT ================= -->
+<section class="about" id="about">
+  <div class="container">
+    <div class="about-imgs reveal">
+      <img src="https://images.unsplash.com/photo-1469371670807-013ccf25f16a?w=700&q=75&auto=format&fit=crop" alt="Floral wedding aisle setup" loading="lazy">
+      <img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=700&q=75&auto=format&fit=crop" alt="Plated dinner service" loading="lazy">
+    </div>
+    <div class="reveal">
+      <span class="eyebrow">Welcome!</span>
+      <h2>Chandys crafts unforgettable food and event experiences</h2>
+      <p>We bring together great food, genuine hospitality and thoughtful styling so you can enjoy your day while we take care of every detail.</p>
+      <p>Whether it's a wedding for a thousand guests or a family celebration at home, our team plans the menu, sets the scene and serves with care.</p>
+      <ul class="checks">
+        <li><svg class="i" viewBox="0 0 24 24"><path d="M4 12l5 5L20 6"/></svg><span><b>Chef-crafted menus:</b> traditional favourites and modern dishes, cooked fresh.</span></li>
+        <li><svg class="i" viewBox="0 0 24 24"><path d="M4 12l5 5L20 6"/></svg><span><b>Warm hospitality:</b> trained service staff who make every guest feel looked after.</span></li>
+        <li><svg class="i" viewBox="0 0 24 24"><path d="M4 12l5 5L20 6"/></svg><span><b>Beautiful setups:</b> buffet styling, décor and live counters that impress.</span></li>
+      </ul>
+      <a href="#services" class="btn btn-outline">Explore Our Services</a>
+    </div>
+  </div>
+</section>
+
+<!-- ================= WHY CHOOSE ================= -->
+<section class="why">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow">The Best For You</span>
+      <h2>Why Choose Chandys?</h2>
+    </div>
+    <div class="why-grid">
+      <div class="why-card reveal">
+        <div class="blob"><svg class="i" viewBox="0 0 24 24"><path d="M3 15h18M5 15a7 7 0 0 1 14 0M12 6V4M2 19h20"/></svg></div>
+        <h3>Fresh &amp; Hygienic</h3>
+        <p>Quality ingredients, cooked fresh for every event in a clean, well-run kitchen.</p>
+      </div>
+      <div class="why-card reveal">
+        <div class="blob"><svg class="i" viewBox="0 0 24 24"><path d="M12 3l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.3 6.8 19.1l1-5.8L3.5 9.2l5.9-.9z"/></svg></div>
+        <h3>Custom Menus</h3>
+        <p>Every menu is planned around your guests, your traditions and your budget.</p>
+      </div>
+      <div class="why-card reveal">
+        <div class="blob"><svg class="i" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><circle cx="17" cy="9" r="2.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M15 14.5a5 5 0 0 1 6.5 4.8"/></svg></div>
+        <h3>Professional Team</h3>
+        <p>Experienced chefs and courteous service staff, uniformed and on time.</p>
+      </div>
+      <div class="why-card reveal">
+        <div class="blob"><svg class="i" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4M8 15l2.5 2.5L16 13"/></svg></div>
+        <h3>End-to-End Planning</h3>
+        <p>Food, décor, setup and cleanup — one call and we handle it all.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= SERVICES ================= -->
+<section id="services">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow">Our Services</span>
+      <h2>From menu to memories</h2>
+    </div>
+    <div class="services-grid">
+      <a href="#contact" class="service reveal">
+        <div class="ph"><img src="https://images.unsplash.com/photo-1469371670807-013ccf25f16a?w=400&h=400&q=75&auto=format&fit=crop" alt="Wedding catering" loading="lazy"></div>
+        <small>Our services</small><h3>Wedding Catering</h3>
+        <p>Grand feasts for engagements, weddings and receptions.</p>
+        <span class="arrow">→</span>
+      </a>
+      <a href="#contact" class="service reveal">
+        <div class="ph"><img src="https://images.unsplash.com/photo-1464366400600-7168b8af9bc3?w=400&h=400&q=75&auto=format&fit=crop" alt="Corporate events" loading="lazy"></div>
+        <small>Our services</small><h3>Corporate Events</h3>
+        <p>Conferences, launches and office celebrations, served on schedule.</p>
+        <span class="arrow">→</span>
+      </a>
+      <a href="#contact" class="service reveal">
+        <div class="ph"><img src="https://images.unsplash.com/photo-1528605248644-14dd04022da1?w=400&h=400&q=75&auto=format&fit=crop" alt="Private parties" loading="lazy"></div>
+        <small>Our services</small><h3>Private Parties</h3>
+        <p>Birthdays, baptisms, anniversaries and house-warmings.</p>
+        <span class="arrow">→</span>
+      </a>
+      <a href="#contact" class="service reveal">
+        <div class="ph"><img src="https://images.unsplash.com/photo-1555244162-803834f70033?w=400&h=400&q=75&auto=format&fit=crop" alt="Buffet and live counters" loading="lazy"></div>
+        <small>Our services</small><h3>Buffet &amp; Live Counters</h3>
+        <p>Grills, chaat, dosa and dessert stations cooked in front of guests.</p>
+        <span class="arrow">→</span>
+      </a>
+      <a href="#contact" class="service reveal">
+        <div class="ph"><img src="https://images.unsplash.com/photo-1546833999-b9f581a1996d?w=400&h=400&q=75&auto=format&fit=crop" alt="Traditional feast" loading="lazy"></div>
+        <small>Our services</small><h3>Traditional Feasts</h3>
+        <p>Authentic regional menus served the traditional way.</p>
+        <span class="arrow">→</span>
+      </a>
+      <a href="#contact" class="service reveal">
+        <div class="ph"><img src="https://images.unsplash.com/photo-1523438885200-e635ba2c371e?w=400&h=400&q=75&auto=format&fit=crop" alt="Decor and styling" loading="lazy"></div>
+        <small>Our services</small><h3>Décor &amp; Styling</h3>
+        <p>Stage, floral and table styling that matches your theme.</p>
+        <span class="arrow">→</span>
+      </a>
+      <a href="#contact" class="service reveal">
+        <div class="ph"><img src="https://images.unsplash.com/photo-1478145046317-39f10e56b5e9?w=400&h=400&q=75&auto=format&fit=crop" alt="Menu tasting" loading="lazy"></div>
+        <small>Our services</small><h3>Menu Tasting</h3>
+        <p>Try your shortlisted dishes before you finalise the menu.</p>
+        <span class="arrow">→</span>
+      </a>
+      <a href="#contact" class="service reveal">
+        <div class="ph"><img src="https://images.unsplash.com/photo-1511795409834-ef04bbd61622?w=400&h=400&q=75&auto=format&fit=crop" alt="Outdoor events" loading="lazy"></div>
+        <small>Our services</small><h3>Outdoor Events</h3>
+        <p>Garden, beach and resort events with full setup and support.</p>
+        <span class="arrow">→</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ================= PACKAGES ================= -->
+<section class="packages" id="packages">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow">Packages</span>
+      <h2>Choose a package, we'll tailor the rest</h2>
+      <p>Every event is different, so these are starting points. Tell us your guest count and preferences for an exact quote.</p>
+    </div>
+    <!-- EDIT: replace package contents and pricing with real offers -->
+    <div class="pkg-grid">
+      <div class="pkg reveal">
+        <span class="label">Essential</span>
+        <h3>Classic</h3>
+        <div class="price">Ideal for 50 – 200 guests</div>
+        <ul>
+          <li>Welcome drink</li>
+          <li>2 starters, 4 main dishes</li>
+          <li>Rice, breads &amp; 1 dessert</li>
+          <li>Buffet setup with service staff</li>
+        </ul>
+        <a href="#contact" class="btn btn-outline">Get a Quote</a>
+      </div>
+      <div class="pkg featured reveal">
+        <span class="label">Most Popular</span>
+        <h3>Signature</h3>
+        <div class="price">Ideal for 200 – 600 guests</div>
+        <ul>
+          <li>Welcome drinks &amp; mocktail counter</li>
+          <li>4 starters, 6 main dishes</li>
+          <li>1 live counter of your choice</li>
+          <li>2 desserts &amp; ice-cream</li>
+          <li>Premium buffet styling</li>
+        </ul>
+        <a href="#contact" class="btn btn-accent">Get a Quote</a>
+      </div>
+      <div class="pkg reveal">
+        <span class="label">Luxury</span>
+        <h3>Grand Celebration</h3>
+        <div class="price">600+ guests</div>
+        <ul>
+          <li>Fully customised multi-cuisine menu</li>
+          <li>3 live counters</li>
+          <li>Dessert table &amp; wedding cake</li>
+          <li>Stage &amp; table décor</li>
+          <li>Dedicated event coordinator</li>
+        </ul>
+        <a href="#contact" class="btn btn-outline">Get a Quote</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= GALLERY ================= -->
+<section id="gallery">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow">Our Portfolio</span>
+      <h2>Moments we've served</h2>
+    </div>
+    <div class="filters" id="filters">
+      <button class="active" data-f="all">All</button>
+      <button data-f="wedding">Weddings</button>
+      <button data-f="food">Food</button>
+      <button data-f="events">Events</button>
+    </div>
+    <!-- Replace with your own photos. data-cat = wedding | food | events -->
+    <div class="gallery" id="gallery-grid">
+      <div class="g-item" data-cat="wedding"><img src="https://images.unsplash.com/photo-1519225421980-715cb0215aed?w=700&q=75&auto=format" alt="Wedding table setting" loading="lazy"></div>
+      <div class="g-item" data-cat="food"><img src="https://images.unsplash.com/photo-1585937421612-70a008356fbe?w=700&q=75&auto=format" alt="Curry dishes" loading="lazy"></div>
+      <div class="g-item" data-cat="events"><img src="https://images.unsplash.com/photo-1464366400600-7168b8af9bc3?w=700&q=75&auto=format" alt="Banquet hall" loading="lazy"></div>
+      <div class="g-item" data-cat="wedding"><img src="https://images.unsplash.com/photo-1465495976277-4387d4b0b4c6?w=700&q=75&auto=format" alt="Wedding rings and flowers" loading="lazy"></div>
+      <div class="g-item" data-cat="food"><img src="https://images.unsplash.com/photo-1567188040759-fb8a883dc6d8?w=700&q=75&auto=format" alt="Paneer tikka" loading="lazy"></div>
+      <div class="g-item" data-cat="events"><img src="https://images.unsplash.com/photo-1528605248644-14dd04022da1?w=700&q=75&auto=format" alt="Guests dining together" loading="lazy"></div>
+      <div class="g-item" data-cat="wedding"><img src="https://images.unsplash.com/photo-1523438885200-e635ba2c371e?w=700&q=75&auto=format" alt="Floral wedding pillars" loading="lazy"></div>
+      <div class="g-item" data-cat="food"><img src="https://images.unsplash.com/photo-1546833999-b9f581a1996d?w=700&q=75&auto=format" alt="Traditional thali" loading="lazy"></div>
+      <div class="g-item" data-cat="events"><img src="https://images.unsplash.com/photo-1511795409834-ef04bbd61622?w=700&q=75&auto=format" alt="Floral table decor" loading="lazy"></div>
+      <div class="g-item" data-cat="food"><img src="https://images.unsplash.com/photo-1606491956689-2ea866880c84?w=700&q=75&auto=format" alt="Street food platter" loading="lazy"></div>
+      <div class="g-item" data-cat="wedding"><img src="https://images.unsplash.com/photo-1519741497674-611481863552?w=700&q=75&auto=format" alt="Bridal bouquet" loading="lazy"></div>
+      <div class="g-item" data-cat="food"><img src="https://images.unsplash.com/photo-1478145046317-39f10e56b5e9?w=700&q=75&auto=format" alt="Grazing platter" loading="lazy"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= COUNTERS ================= -->
+<!-- EDIT: replace with your real numbers. Final values are in the HTML so nothing shows "0+" if JS fails -->
+<section class="stats">
+  <div class="container">
+    <div class="stat"><span>Happy Clients</span><strong class="count" data-to="850">850</strong><strong>+</strong></div>
+    <div class="stat"><span>Events Served</span><strong class="count" data-to="1200">1200</strong><strong>+</strong></div>
+    <div class="stat"><span>Years</span><strong class="count" data-to="15">15</strong><strong>+</strong></div>
+    <div class="stat"><span>Dishes on Menu</span><strong class="count" data-to="300">300</strong><strong>+</strong></div>
+  </div>
+</section>
+
+<!-- ================= TESTIMONIALS ================= -->
+<!-- SAMPLE TEXT ONLY: replace with real reviews from real clients before going live -->
+<section class="testimonials">
+  <div class="container">
+    <span class="eyebrow">Kind Words</span>
+    <h2>What our clients say</h2>
+    <div class="t-track" id="tTrack">
+      <div class="t-item active">
+        <blockquote>"Sample review — the food was the highlight of our wedding. Guests are still talking about the live counters, and the team handled everything so smoothly."</blockquote>
+        <cite>Client Name<small>Wedding · Replace with a real review</small></cite>
+      </div>
+      <div class="t-item">
+        <blockquote>"Sample review — punctual, professional and delicious. Our annual company day went exactly to plan, with zero stress for our team."</blockquote>
+        <cite>Client Name<small>Corporate Event · Replace with a real review</small></cite>
+      </div>
+      <div class="t-item">
+        <blockquote>"Sample review — they made our parents' anniversary feel so special. Beautiful setup and the traditional menu tasted just like home."</blockquote>
+        <cite>Client Name<small>Private Party · Replace with a real review</small></cite>
+      </div>
+    </div>
+    <div class="t-dots" id="tDots"></div>
+  </div>
+</section>
+
+<!-- ================= CONTACT ================= -->
+<section class="contact" id="contact">
+  <div class="container">
+    <img class="contact-img reveal" src="https://images.unsplash.com/photo-1555244162-803834f70033?w=900&q=75&auto=format&fit=crop" alt="Buffet spread" loading="lazy">
+    <div class="reveal">
+      <span class="eyebrow">Contact</span>
+      <h2>Let's plan your celebration</h2>
+      <form id="enquiry">
+        <div class="row">
+          <div class="field"><input name="name" placeholder="Your Name" required></div>
+          <div class="field"><input name="phone" type="tel" placeholder="Phone / WhatsApp" required></div>
+        </div>
+        <div class="row">
+          <div class="field">
+            <select name="event" required>
+              <option value="" disabled selected>Event Type</option>
+              <option>Wedding</option><option>Engagement / Reception</option><option>Corporate Event</option><option>Private Party</option><option>Other</option>
+            </select>
+          </div>
+          <div class="field"><input name="date" type="text" placeholder="Event Date" onfocus="this.type='date'"></div>
+        </div>
+        <div class="row">
+          <div class="field"><input name="guests" type="number" min="10" placeholder="Approx. Guests"></div>
+          <div class="field"><input name="email" type="email" placeholder="Email (optional)"></div>
+        </div>
+        <div class="field"><textarea name="message" placeholder="Tell us about your event, menu preferences, venue…"></textarea></div>
+        <button type="submit" class="btn btn-accent">
+          <svg class="i" viewBox="0 0 24 24"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4z"/></svg>Send Enquiry
+        </button>
+        <p class="form-note" id="formNote"></p>
+      </form>
+      <div class="contact-meta">
+        <a href="tel:+910000000000"><svg class="i" viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>+91 00000 00000</a>
+        <a href="mailto:hello@example.com"><svg class="i" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>hello@example.com</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= FOOTER ================= -->
+<footer>
+  <div class="container f-grid">
+    <div>
+      <a href="#home" class="logo"><span class="mark">C</span><span class="name">CHANDYS</span><span class="tag">Caterers &amp; Events</span></a>
+      <p>Chandys Caterers &amp; Events brings great food, warm hospitality and beautiful setups to weddings, corporate events and family celebrations.</p>
+    </div>
+    <div>
+      <h4>Office</h4>
+      <p>Your street address,<br>City, State – PIN</p>
+      <p style="margin-top:14px"><a href="mailto:hello@example.com">hello@example.com</a><br><a href="tel:+910000000000">+91 00000 00000</a></p>
+      <div class="f-social">
+        <a href="#" aria-label="Instagram"><svg class="i" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/></svg></a>
+        <a href="#" aria-label="Facebook"><svg class="i f" viewBox="0 0 24 24"><path d="M14 8h3V4h-3c-2.8 0-4 1.8-4 4.3V10H7v4h3v7h4v-7h3l1-4h-4V8.6c0-.4.3-.6.6-.6z"/></svg></a>
+        <a href="#" aria-label="YouTube"><svg class="i f" viewBox="0 0 24 24"><path d="M22 8.2a3 3 0 0 0-2-2C18.2 5.7 12 5.7 12 5.7s-6.2 0-8 .5a3 3 0 0 0-2 2A31 31 0 0 0 1.6 12a31 31 0 0 0 .4 3.8 3 3 0 0 0 2 2c1.8.5 8 .5 8 .5s6.2 0 8-.5a3 3 0 0 0 2-2 31 31 0 0 0 .4-3.8 31 31 0 0 0-.4-3.8zM10 15V9l5.2 3z"/></svg></a>
+      </div>
+    </div>
+    <div>
+      <h4>Quick Links</h4>
+      <ul>
+        <li><a href="#home">Home</a></li><li><a href="#about">About</a></li><li><a href="#services">Services</a></li>
+        <li><a href="#packages">Packages</a></li><li><a href="#gallery">Gallery</a></li><li><a href="#contact">Contact</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Services</h4>
+      <ul>
+        <li><a href="#services">Wedding Catering</a></li><li><a href="#services">Corporate Events</a></li><li><a href="#services">Private Parties</a></li>
+        <li><a href="#services">Live Counters</a></li><li><a href="#services">Décor &amp; Styling</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="copy">© <span id="yr"></span> Chandys Caterers &amp; Events. All rights reserved.</div>
+</footer>
+
+<!-- floating buttons -->
+<a class="wa" id="waBtn" href="#" target="_blank" rel="noopener" aria-label="Chat on WhatsApp">
+  <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .2-1.3c-.1-.1-.3-.2-.5-.3z"/></svg>
+</a>
+<button class="to-top" id="toTop" aria-label="Back to top"><svg class="i" viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6"/></svg></button>
+
+<!-- lightbox -->
+<div class="lightbox" id="lightbox">
+  <button class="lb-btn lb-close" aria-label="Close">×</button>
+  <button class="lb-btn lb-prev" aria-label="Previous">‹</button>
+  <img id="lbImg" src="" alt="">
+  <button class="lb-btn lb-next" aria-label="Next">›</button>
+</div>
+
+<script>
+/* =========================================================
+   SETTINGS – edit these
+   ========================================================= */
+const WHATSAPP_NUMBER = '910000000000';           // country code + number, no "+" or spaces
+const WEB3FORMS_KEY   = 'YOUR_WEB3FORMS_ACCESS_KEY'; // free key from web3forms.com – leave as-is to fall back to WhatsApp
+
+document.getElementById('yr').textContent = new Date().getFullYear();
+document.getElementById('waBtn').href = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent('Hi Chandys, I would like to enquire about catering for an event.')}`;
+
+/* Header on scroll + back-to-top */
+const header = document.getElementById('header'), toTop = document.getElementById('toTop');
+const onScroll = () => {
+  header.classList.toggle('scrolled', scrollY > 60);
+  toTop.classList.toggle('show', scrollY > 600);
+};
+addEventListener('scroll', onScroll, {passive:true}); onScroll();
+toTop.onclick = () => scrollTo({top:0});
+
+/* Mobile menu */
+const nav = document.getElementById('nav'), toggle = document.getElementById('menuToggle');
+toggle.onclick = () => nav.classList.toggle('open');
+nav.querySelectorAll('a').forEach(a => a.onclick = () => nav.classList.remove('open'));
+
+/* Active nav link while scrolling */
+const links = [...nav.querySelectorAll('a')];
+const spy = new IntersectionObserver(es => es.forEach(e => {
+  if (e.isIntersecting) links.forEach(l => l.classList.toggle('active', l.getAttribute('href') === '#' + e.target.id));
+}), {rootMargin:'-45% 0px -50% 0px'});
+document.querySelectorAll('section[id]').forEach(s => spy.observe(s));
+
+/* Hero slider */
+const slides = [...document.querySelectorAll('.slide')], dotsWrap = document.getElementById('heroDots');
+let cur = 0, timer;
+slides.forEach((_, i) => { const b = document.createElement('button'); b.setAttribute('aria-label', 'Slide ' + (i+1)); b.onclick = () => go(i, true); dotsWrap.appendChild(b); });
+const dots = [...dotsWrap.children];
+function go(i, manual){
+  slides[cur].classList.remove('active'); dots[cur].classList.remove('active');
+  cur = (i + slides.length) % slides.length;
+  slides[cur].classList.add('active'); dots[cur].classList.add('active');
+  if (manual) { clearInterval(timer); timer = setInterval(() => go(cur + 1), 6000); }
+}
+dots[0].classList.add('active');
+timer = setInterval(() => go(cur + 1), 6000);
+
+/* Reveal on scroll */
+const rev = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); rev.unobserve(e.target); } }), {threshold:.15});
+document.querySelectorAll('.reveal').forEach((el, i) => { el.style.transitionDelay = (i % 4) * 0.08 + 's'; rev.observe(el); });
+
+/* Counters (start from 0 only once visible) */
+const counters = document.querySelectorAll('.count');
+const cio = new IntersectionObserver(es => es.forEach(e => {
+  if (!e.isIntersecting) return;
+  const el = e.target, to = +el.dataset.to, t0 = performance.now(), dur = 1800;
+  const tick = t => { const p = Math.min((t - t0) / dur, 1); el.textContent = Math.round(to * (1 - Math.pow(1 - p, 3))); if (p < 1) requestAnimationFrame(tick); };
+  requestAnimationFrame(tick); cio.unobserve(el);
+}), {threshold:.6});
+counters.forEach(c => cio.observe(c));
+
+/* Gallery filter + lightbox */
+const items = [...document.querySelectorAll('.g-item')];
+document.getElementById('filters').addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  document.querySelectorAll('#filters button').forEach(x => x.classList.toggle('active', x === b));
+  items.forEach(it => it.classList.toggle('hide', b.dataset.f !== 'all' && it.dataset.cat !== b.dataset.f));
+});
+const lb = document.getElementById('lightbox'), lbImg = document.getElementById('lbImg');
+let lbIdx = 0;
+const visible = () => items.filter(i => !i.classList.contains('hide'));
+const showLb = i => { const v = visible(); lbIdx = (i + v.length) % v.length; const img = v[lbIdx].querySelector('img'); lbImg.src = img.src.replace('w=700', 'w=1600'); lbImg.alt = img.alt; };
+items.forEach(it => it.onclick = () => { showLb(visible().indexOf(it)); lb.classList.add('open'); });
+lb.querySelector('.lb-close').onclick = () => lb.classList.remove('open');
+lb.querySelector('.lb-prev').onclick = e => { e.stopPropagation(); showLb(lbIdx - 1); };
+lb.querySelector('.lb-next').onclick = e => { e.stopPropagation(); showLb(lbIdx + 1); };
+lb.onclick = e => { if (e.target === lb) lb.classList.remove('open'); };
+addEventListener('keydown', e => {
+  if (!lb.classList.contains('open')) return;
+  if (e.key === 'Escape') lb.classList.remove('open');
+  if (e.key === 'ArrowRight') showLb(lbIdx + 1);
+  if (e.key === 'ArrowLeft') showLb(lbIdx - 1);
+});
+
+/* Testimonials auto-rotate */
+const tItems = [...document.querySelectorAll('.t-item')], tDots = document.getElementById('tDots');
+let tCur = 0;
+tItems.forEach((_, i) => { const b = document.createElement('button'); b.setAttribute('aria-label', 'Review ' + (i+1)); b.onclick = () => tGo(i); tDots.appendChild(b); });
+const tGo = i => { tItems[tCur].classList.remove('active'); tDots.children[tCur].classList.remove('active'); tCur = (i + tItems.length) % tItems.length; tItems[tCur].classList.add('active'); tDots.children[tCur].classList.add('active'); };
+tDots.children[0].classList.add('active');
+setInterval(() => tGo(tCur + 1), 6500);
+
+/* Enquiry form: Web3Forms if a key is set, otherwise opens WhatsApp with the details */
+document.getElementById('enquiry').addEventListener('submit', async e => {
+  e.preventDefault();
+  const f = e.target, note = document.getElementById('formNote'), d = Object.fromEntries(new FormData(f));
+  if (WEB3FORMS_KEY.startsWith('YOUR_')) {
+    const msg = `New enquiry%0A*Name:* ${d.name}%0A*Phone:* ${d.phone}%0A*Event:* ${d.event}%0A*Date:* ${d.date || '-'}%0A*Guests:* ${d.guests || '-'}%0A*Message:* ${d.message || '-'}`;
+    window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${msg}`, '_blank');
+    note.textContent = 'Opening WhatsApp with your enquiry…';
+    return;
+  }
+  note.textContent = 'Sending…';
+  try {
+    const r = await fetch('https://api.web3forms.com/submit', {method:'POST', headers:{'Content-Type':'application/json',Accept:'application/json'}, body:JSON.stringify({...d, access_key:WEB3FORMS_KEY, subject:'New catering enquiry – ' + d.event})});
+    const j = await r.json();
+    note.textContent = j.success ? 'Thank you! We will call you within 24 hours.' : 'Something went wrong. Please call or WhatsApp us.';
+    if (j.success) f.reset();
+  } catch { note.textContent = 'Network error. Please call or WhatsApp us.'; }
+});
+</script>
+</body>
+</html>
